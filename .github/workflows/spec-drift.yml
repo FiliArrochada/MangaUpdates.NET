@@ -26,7 +26,7 @@ jobs:
       - name: Setup .NET 10 (file-based apps)
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          global-json-file: global.json
 
       - name: Check spec drift
         id: check
@@ -57,7 +57,7 @@ jobs:
               echo "To update the client:"
               echo "1. Download the new spec from https://api.mangaupdates.com/openapi.yaml"
               echo "2. Save it as \`api/openapi-<new version>.yaml\` (keep the old file — api/ is the version history)"
-              echo "3. Apply the interface/model changes by hand (see CLAUDE.md) and bump \`<Version>\` in MangaUpdates.csproj"
+              echo "3. Apply the interface/model changes by hand (see AGENTS.md) and bump \`<Version>\` in MangaUpdates.csproj"
             } > issue-body.md
 
             if [ -n "$existing" ]; then
