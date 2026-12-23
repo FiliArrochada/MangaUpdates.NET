@@ -104,6 +104,50 @@ namespace MangaUpdates.Model
         public GenderEnum? Gender { get; set; }
 
         /// <summary>
+        /// Defines Status
+        /// </summary>
+        [JsonConverter(typeof(MangaUpdates.Client.JsonStringEnumMemberConverter))]
+        public enum StatusEnum
+        {
+            /// <summary>
+            /// Enum NA for value: N/A
+            /// </summary>
+            [EnumMember(Value = "N/A")]
+            NA = 1,
+
+            /// <summary>
+            /// Enum Active for value: Active
+            /// </summary>
+            [EnumMember(Value = "Active")]
+            Active = 2,
+
+            /// <summary>
+            /// Enum TemporarilyInactive for value: Temporarily Inactive
+            /// </summary>
+            [EnumMember(Value = "Temporarily Inactive")]
+            TemporarilyInactive = 3,
+
+            /// <summary>
+            /// Enum Retired for value: Retired
+            /// </summary>
+            [EnumMember(Value = "Retired")]
+            Retired = 4,
+
+            /// <summary>
+            /// Enum Deceased for value: Deceased
+            /// </summary>
+            [EnumMember(Value = "Deceased")]
+            Deceased = 5
+        }
+
+        /// <summary>
+        /// Gets or Sets Status
+        /// </summary>
+        [JsonPropertyName("status")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public StatusEnum? Status { get; set; }
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="AuthorsModelV1" /> class.
         /// </summary>
         /// <param name="id">id.</param>
@@ -123,7 +167,9 @@ namespace MangaUpdates.Model
         /// <param name="lastUpdated">lastUpdated.</param>
         /// <param name="addedBy">addedBy.</param>
         /// <param name="admin">admin.</param>
-        public AuthorsModelV1(long id = default(long), string name = default(string), string url = default(string), List<AuthorsModelV1Associated> associated = default(List<AuthorsModelV1Associated>), ImageModelV1 image = default(ImageModelV1), string actualname = default(string), BirthdayModelV1 birthday = default(BirthdayModelV1), string birthplace = default(string), BloodtypeEnum? bloodtype = default(BloodtypeEnum?), GenderEnum? gender = default(GenderEnum?), List<string> genres = default(List<string>), AuthorsModelV1Stats stats = default(AuthorsModelV1Stats), AuthorsModelV1Social social = default(AuthorsModelV1Social), string comments = default(string), TimeV1 lastUpdated = default(TimeV1), UserModelSearchV1 addedBy = default(UserModelSearchV1), AuthorsModelV1Admin admin = default(AuthorsModelV1Admin))
+        /// <param name="status">status.</param>
+        /// <param name="statusDate">statusDate.</param>
+        public AuthorsModelV1(long id = default(long), string name = default(string), string url = default(string), List<AuthorsModelV1Associated> associated = default(List<AuthorsModelV1Associated>), ImageModelV1 image = default(ImageModelV1), string actualname = default(string), BirthdayModelV1 birthday = default(BirthdayModelV1), string birthplace = default(string), BloodtypeEnum? bloodtype = default(BloodtypeEnum?), GenderEnum? gender = default(GenderEnum?), List<string> genres = default(List<string>), AuthorsModelV1Stats stats = default(AuthorsModelV1Stats), AuthorsModelV1Social social = default(AuthorsModelV1Social), string comments = default(string), TimeV1 lastUpdated = default(TimeV1), UserModelSearchV1 addedBy = default(UserModelSearchV1), AuthorsModelV1Admin admin = default(AuthorsModelV1Admin), StatusEnum? status = default(StatusEnum?), StatusDateModelV1 statusDate = default(StatusDateModelV1))
         {
             this.Id = id;
             this.Name = name;
@@ -142,6 +188,8 @@ namespace MangaUpdates.Model
             this.LastUpdated = lastUpdated;
             this.AddedBy = addedBy;
             this.Admin = admin;
+            this.Status = status;
+            this.StatusDate = statusDate;
         }
 
         /// <summary>
@@ -250,6 +298,13 @@ namespace MangaUpdates.Model
         public AuthorsModelV1Admin Admin { get; set; }
 
         /// <summary>
+        /// Gets or Sets StatusDate
+        /// </summary>
+        [JsonPropertyName("status_date")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public StatusDateModelV1 StatusDate { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -274,6 +329,8 @@ namespace MangaUpdates.Model
             sb.Append("  LastUpdated: ").Append(LastUpdated).Append("\n");
             sb.Append("  AddedBy: ").Append(AddedBy).Append("\n");
             sb.Append("  Admin: ").Append(Admin).Append("\n");
+            sb.Append("  Status: ").Append(Status).Append("\n");
+            sb.Append("  StatusDate: ").Append(StatusDate).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -392,6 +449,15 @@ namespace MangaUpdates.Model
                     this.Admin == input.Admin ||
                     (this.Admin != null &&
                     this.Admin.Equals(input.Admin))
+                ) &&
+                (
+                    this.Status == input.Status ||
+                    this.Status.Equals(input.Status)
+                ) &&
+                (
+                    this.StatusDate == input.StatusDate ||
+                    (this.StatusDate != null &&
+                    this.StatusDate.Equals(input.StatusDate))
                 );
         }
 
@@ -462,6 +528,11 @@ namespace MangaUpdates.Model
                 if (this.Admin != null)
                 {
                     hashCode = (hashCode * 59) + this.Admin.GetHashCode();
+                }
+                hashCode = (hashCode * 59) + this.Status.GetHashCode();
+                if (this.StatusDate != null)
+                {
+                    hashCode = (hashCode * 59) + this.StatusDate.GetHashCode();
                 }
                 return hashCode;
             }

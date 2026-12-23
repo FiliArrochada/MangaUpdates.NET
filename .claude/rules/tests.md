@@ -19,6 +19,23 @@ paths:
     rooted route, placeholders satisfied, ≤1 `[Body]`, Task-based returns, trailing optional
     `CancellationToken`), so adding an endpoint is self-checking.
   - **Keep these passing when touching interfaces or the DI wiring.**
+- **`Contract/SpecContractTests`** — the client against the vendored spec, offline. It finds the
+  repo root by walking up from the test's base directory to `MangaUpdates.sln`, loads the highest
+  `api/openapi-<version>.yaml` with YamlDotNet, and checks:
+  - every spec operation (verb + path) has exactly one Refit method, and the reverse;
+  - path, query and multipart parameters by wire name (`[AliasAs]` or the parameter name), and
+    body presence (`[Body]` for JSON, `[Multipart]` for form data);
+  - every property of every `components/schemas` entry, and of the inline objects nested in them,
+    in request bodies and in success responses, against the model's `[JsonPropertyName]`s, both
+    ways, with a cheap type check (integer → `long`/`int`, `$ref X` → type `X`, array → list, inline
+    object → its model class, followed recursively); every model class must be reached;
+  - every spec enum list against the `[EnumMember]` values of the model's enum.
+
+  Each test fails once with the full list of mismatches. A deliberate gap (a member the spec dropped
+  that the public API keeps, a `string` where the spec lists values) goes into that test's
+  allow-list with its reason, keyed by the exact mismatch line; an entry that stops matching fails
+  as stale. Schemas with no properties of their own (free-form maps) are in `SchemasWithoutModel`.
+  When a new spec version lands, this test lists the drift to fix.
 - **`Fixtures/`** — deserialization of realistic hand-built payloads shaped after the spec schemas
   (the spec publishes no example values): `SeriesFixtureTests` (full `SeriesModelV1` with nested
   image/rank/authors/`TimeV1`, paged `SeriesSearchResponseV1`), `ReleasesFixtureTests`

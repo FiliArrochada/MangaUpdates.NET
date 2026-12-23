@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
 using System.Text;
 using System.Text.Json.Serialization;
@@ -54,7 +55,19 @@ namespace MangaUpdates.Model
             /// Enum Hermaphrodite for value: Hermaphrodite
             /// </summary>
             [EnumMember(Value = "Hermaphrodite")]
-            Hermaphrodite = 5
+            Hermaphrodite = 5,
+
+            /// <summary>
+            /// Enum NonBinary for value: Non-binary
+            /// </summary>
+            [EnumMember(Value = "Non-binary")]
+            NonBinary = 6,
+
+            /// <summary>
+            /// Enum Other for value: Other
+            /// </summary>
+            [EnumMember(Value = "Other")]
+            Other = 7
         }
 
         /// <summary>
@@ -81,7 +94,8 @@ namespace MangaUpdates.Model
         /// <param name="profile">profile.</param>
         /// <param name="admin">admin.</param>
         /// <param name="userGroup">userGroup.</param>
-        public UserModelUpdateV1(string username = default(string), string email = default(string), string password = default(string), long newAvatarId = default(long), GenderEnum? gender = default(GenderEnum?), BirthdayModelV1 birthday = default(BirthdayModelV1), long timezone = default(long), string signature = default(string), string location = default(string), string forumTitle = default(string), bool foldingAtHome = default(bool), UserModelUpdateV1Profile profile = default(UserModelUpdateV1Profile), UserModelUpdateV1Admin admin = default(UserModelUpdateV1Admin), string userGroup = default(string))
+        /// <param name="roles">roles.</param>
+        public UserModelUpdateV1(string username = default(string), string email = default(string), string password = default(string), long newAvatarId = default(long), GenderEnum? gender = default(GenderEnum?), BirthdayModelV1 birthday = default(BirthdayModelV1), long timezone = default(long), string signature = default(string), string location = default(string), string forumTitle = default(string), bool foldingAtHome = default(bool), UserModelUpdateV1Profile profile = default(UserModelUpdateV1Profile), UserModelUpdateV1Admin admin = default(UserModelUpdateV1Admin), string userGroup = default(string), List<UserRolesModelUpdateV1> roles = default(List<UserRolesModelUpdateV1>))
         {
             this.Username = username;
             this.Email = email;
@@ -97,6 +111,7 @@ namespace MangaUpdates.Model
             this.Profile = profile;
             this.Admin = admin;
             this.UserGroup = userGroup;
+            this.Roles = roles;
         }
 
         /// <summary>
@@ -190,6 +205,13 @@ namespace MangaUpdates.Model
         public string UserGroup { get; set; }
 
         /// <summary>
+        /// Gets or Sets Roles
+        /// </summary>
+        [JsonPropertyName("roles")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public List<UserRolesModelUpdateV1> Roles { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -211,6 +233,7 @@ namespace MangaUpdates.Model
             sb.Append("  Profile: ").Append(Profile).Append("\n");
             sb.Append("  Admin: ").Append(Admin).Append("\n");
             sb.Append("  UserGroup: ").Append(UserGroup).Append("\n");
+            sb.Append("  Roles: ").Append(Roles).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -311,6 +334,12 @@ namespace MangaUpdates.Model
                     this.UserGroup == input.UserGroup ||
                     (this.UserGroup != null &&
                     this.UserGroup.Equals(input.UserGroup))
+                ) &&
+                (
+                    this.Roles == input.Roles ||
+                    this.Roles != null &&
+                    input.Roles != null &&
+                    this.Roles.SequenceEqual(input.Roles)
                 );
         }
 
@@ -366,6 +395,10 @@ namespace MangaUpdates.Model
                 if (this.UserGroup != null)
                 {
                     hashCode = (hashCode * 59) + this.UserGroup.GetHashCode();
+                }
+                if (this.Roles != null)
+                {
+                    hashCode = (hashCode * 59) + this.Roles.GetHashCode();
                 }
                 return hashCode;
             }

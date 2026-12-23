@@ -25,10 +25,12 @@ namespace MangaUpdates.Model
         /// </summary>
         /// <param name="publisherName">publisherName.</param>
         /// <param name="publisherId">publisherId.</param>
-        public PublishersPublicationResponseV1Publisher(string publisherName = default(string), long publisherId = default(long))
+        /// <param name="url">url.</param>
+        public PublishersPublicationResponseV1Publisher(string publisherName = default(string), long publisherId = default(long), string url = default(string))
         {
             this.PublisherName = publisherName;
             this.PublisherId = publisherId;
+            this.Url = url;
         }
 
         /// <summary>
@@ -46,6 +48,13 @@ namespace MangaUpdates.Model
         public long PublisherId { get; set; }
 
         /// <summary>
+        /// Gets or Sets Url
+        /// </summary>
+        [JsonPropertyName("url")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string Url { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -55,6 +64,7 @@ namespace MangaUpdates.Model
             sb.Append("class PublishersPublicationResponseV1Publisher {\n");
             sb.Append("  PublisherName: ").Append(PublisherName).Append("\n");
             sb.Append("  PublisherId: ").Append(PublisherId).Append("\n");
+            sb.Append("  Url: ").Append(Url).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -98,6 +108,11 @@ namespace MangaUpdates.Model
                 (
                     this.PublisherId == input.PublisherId ||
                     this.PublisherId.Equals(input.PublisherId)
+                ) &&
+                (
+                    this.Url == input.Url ||
+                    (this.Url != null &&
+                    this.Url.Equals(input.Url))
                 );
         }
 
@@ -115,6 +130,10 @@ namespace MangaUpdates.Model
                     hashCode = (hashCode * 59) + this.PublisherName.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.PublisherId.GetHashCode();
+                if (this.Url != null)
+                {
+                    hashCode = (hashCode * 59) + this.Url.GetHashCode();
+                }
                 return hashCode;
             }
         }

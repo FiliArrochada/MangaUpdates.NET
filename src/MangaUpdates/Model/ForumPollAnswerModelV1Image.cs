@@ -26,11 +26,15 @@ namespace MangaUpdates.Model
         /// <param name="height">height.</param>
         /// <param name="width">width.</param>
         /// <param name="filename">filename.</param>
-        public ForumPollAnswerModelV1Image(long height = default(long), long width = default(long), string filename = default(string))
+        /// <param name="url">url.</param>
+        /// <param name="thumbUrl">thumbUrl.</param>
+        public ForumPollAnswerModelV1Image(long height = default(long), long width = default(long), string filename = default(string), string url = default(string), string thumbUrl = default(string))
         {
             this.Height = height;
             this.Width = width;
             this.Filename = filename;
+            this.Url = url;
+            this.ThumbUrl = thumbUrl;
         }
 
         /// <summary>
@@ -55,6 +59,20 @@ namespace MangaUpdates.Model
         public string Filename { get; set; }
 
         /// <summary>
+        /// Gets or Sets Url
+        /// </summary>
+        [JsonPropertyName("url")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string Url { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ThumbUrl
+        /// </summary>
+        [JsonPropertyName("thumb_url")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string ThumbUrl { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -65,6 +83,8 @@ namespace MangaUpdates.Model
             sb.Append("  Height: ").Append(Height).Append("\n");
             sb.Append("  Width: ").Append(Width).Append("\n");
             sb.Append("  Filename: ").Append(Filename).Append("\n");
+            sb.Append("  Url: ").Append(Url).Append("\n");
+            sb.Append("  ThumbUrl: ").Append(ThumbUrl).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -112,6 +132,16 @@ namespace MangaUpdates.Model
                     this.Filename == input.Filename ||
                     (this.Filename != null &&
                     this.Filename.Equals(input.Filename))
+                ) &&
+                (
+                    this.Url == input.Url ||
+                    (this.Url != null &&
+                    this.Url.Equals(input.Url))
+                ) &&
+                (
+                    this.ThumbUrl == input.ThumbUrl ||
+                    (this.ThumbUrl != null &&
+                    this.ThumbUrl.Equals(input.ThumbUrl))
                 );
         }
 
@@ -129,6 +159,14 @@ namespace MangaUpdates.Model
                 if (this.Filename != null)
                 {
                     hashCode = (hashCode * 59) + this.Filename.GetHashCode();
+                }
+                if (this.Url != null)
+                {
+                    hashCode = (hashCode * 59) + this.Url.GetHashCode();
+                }
+                if (this.ThumbUrl != null)
+                {
+                    hashCode = (hashCode * 59) + this.ThumbUrl.GetHashCode();
                 }
                 return hashCode;
             }

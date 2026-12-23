@@ -26,11 +26,15 @@ namespace MangaUpdates.Model
         /// <param name="seriesName">seriesName.</param>
         /// <param name="seriesId">seriesId.</param>
         /// <param name="weight">weight.</param>
-        public SeriesRecommendationsModelV1(string seriesName = default(string), long seriesId = default(long), long weight = default(long))
+        /// <param name="seriesUrl">seriesUrl.</param>
+        /// <param name="seriesImage">seriesImage.</param>
+        public SeriesRecommendationsModelV1(string seriesName = default(string), long seriesId = default(long), long weight = default(long), string seriesUrl = default(string), ImageModelV1 seriesImage = default(ImageModelV1))
         {
             this.SeriesName = seriesName;
             this.SeriesId = seriesId;
             this.Weight = weight;
+            this.SeriesUrl = seriesUrl;
+            this.SeriesImage = seriesImage;
         }
 
         /// <summary>
@@ -55,6 +59,20 @@ namespace MangaUpdates.Model
         public long Weight { get; set; }
 
         /// <summary>
+        /// Gets or Sets SeriesUrl
+        /// </summary>
+        [JsonPropertyName("series_url")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string SeriesUrl { get; set; }
+
+        /// <summary>
+        /// Gets or Sets SeriesImage
+        /// </summary>
+        [JsonPropertyName("series_image")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public ImageModelV1 SeriesImage { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -65,6 +83,8 @@ namespace MangaUpdates.Model
             sb.Append("  SeriesName: ").Append(SeriesName).Append("\n");
             sb.Append("  SeriesId: ").Append(SeriesId).Append("\n");
             sb.Append("  Weight: ").Append(Weight).Append("\n");
+            sb.Append("  SeriesUrl: ").Append(SeriesUrl).Append("\n");
+            sb.Append("  SeriesImage: ").Append(SeriesImage).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -112,6 +132,16 @@ namespace MangaUpdates.Model
                 (
                     this.Weight == input.Weight ||
                     this.Weight.Equals(input.Weight)
+                ) &&
+                (
+                    this.SeriesUrl == input.SeriesUrl ||
+                    (this.SeriesUrl != null &&
+                    this.SeriesUrl.Equals(input.SeriesUrl))
+                ) &&
+                (
+                    this.SeriesImage == input.SeriesImage ||
+                    (this.SeriesImage != null &&
+                    this.SeriesImage.Equals(input.SeriesImage))
                 );
         }
 
@@ -130,6 +160,14 @@ namespace MangaUpdates.Model
                 }
                 hashCode = (hashCode * 59) + this.SeriesId.GetHashCode();
                 hashCode = (hashCode * 59) + this.Weight.GetHashCode();
+                if (this.SeriesUrl != null)
+                {
+                    hashCode = (hashCode * 59) + this.SeriesUrl.GetHashCode();
+                }
+                if (this.SeriesImage != null)
+                {
+                    hashCode = (hashCode * 59) + this.SeriesImage.GetHashCode();
+                }
                 return hashCode;
             }
         }

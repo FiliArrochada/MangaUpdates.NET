@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
 using System.Text;
 using System.Text.Json.Serialization;
@@ -54,7 +55,19 @@ namespace MangaUpdates.Model
             /// Enum Hermaphrodite for value: Hermaphrodite
             /// </summary>
             [EnumMember(Value = "Hermaphrodite")]
-            Hermaphrodite = 5
+            Hermaphrodite = 5,
+
+            /// <summary>
+            /// Enum NonBinary for value: Non-binary
+            /// </summary>
+            [EnumMember(Value = "Non-binary")]
+            NonBinary = 6,
+
+            /// <summary>
+            /// Enum Other for value: Other
+            /// </summary>
+            [EnumMember(Value = "Other")]
+            Other = 7
         }
 
         /// <summary>
@@ -63,6 +76,38 @@ namespace MangaUpdates.Model
         [JsonPropertyName("gender")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public GenderEnum? Gender { get; set; }
+
+        /// <summary>
+        /// Defines Flair
+        /// </summary>
+        [JsonConverter(typeof(MangaUpdates.Client.JsonStringEnumMemberConverter))]
+        public enum FlairEnum
+        {
+            /// <summary>
+            /// Enum Staff for value: staff
+            /// </summary>
+            [EnumMember(Value = "staff")]
+            Staff = 1,
+
+            /// <summary>
+            /// Enum Moderator for value: moderator
+            /// </summary>
+            [EnumMember(Value = "moderator")]
+            Moderator = 2,
+
+            /// <summary>
+            /// Enum Contributor for value: contributor
+            /// </summary>
+            [EnumMember(Value = "contributor")]
+            Contributor = 3
+        }
+
+        /// <summary>
+        /// Gets or Sets Flair
+        /// </summary>
+        [JsonPropertyName("flair")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public FlairEnum? Flair { get; set; }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="UserModelV1" /> class.
@@ -87,7 +132,9 @@ namespace MangaUpdates.Model
         /// <param name="admin">admin.</param>
         /// <param name="userGroup">userGroup.</param>
         /// <param name="userGroupName">userGroupName.</param>
-        public UserModelV1(long userId = default(long), string username = default(string), string url = default(string), string email = default(string), AvatarModelV1 avatar = default(AvatarModelV1), TimeV1 timeJoined = default(TimeV1), TimeV1 lastActiveTime = default(TimeV1), GenderEnum? gender = default(GenderEnum?), BirthdayModelV1 birthday = default(BirthdayModelV1), long age = default(long), long timezone = default(long), string signature = default(string), string location = default(string), string forumTitle = default(string), bool foldingAtHome = default(bool), UserModelV1Profile profile = default(UserModelV1Profile), UserModelV1Stats stats = default(UserModelV1Stats), UserModelV1Admin admin = default(UserModelV1Admin), string userGroup = default(string), string userGroupName = default(string))
+        /// <param name="flair">flair.</param>
+        /// <param name="roles">roles.</param>
+        public UserModelV1(long userId = default(long), string username = default(string), string url = default(string), string email = default(string), AvatarModelV1 avatar = default(AvatarModelV1), TimeV1 timeJoined = default(TimeV1), TimeV1 lastActiveTime = default(TimeV1), GenderEnum? gender = default(GenderEnum?), BirthdayModelV1 birthday = default(BirthdayModelV1), long age = default(long), long timezone = default(long), string signature = default(string), string location = default(string), string forumTitle = default(string), bool foldingAtHome = default(bool), UserModelV1Profile profile = default(UserModelV1Profile), UserModelV1Stats stats = default(UserModelV1Stats), UserModelV1Admin admin = default(UserModelV1Admin), string userGroup = default(string), string userGroupName = default(string), FlairEnum? flair = default(FlairEnum?), List<UserRolesModelV1> roles = default(List<UserRolesModelV1>))
         {
             this.UserId = userId;
             this.Username = username;
@@ -109,6 +156,8 @@ namespace MangaUpdates.Model
             this.Admin = admin;
             this.UserGroup = userGroup;
             this.UserGroupName = userGroupName;
+            this.Flair = flair;
+            this.Roles = roles;
         }
 
         /// <summary>
@@ -244,6 +293,13 @@ namespace MangaUpdates.Model
         public string UserGroupName { get; set; }
 
         /// <summary>
+        /// Gets or Sets Roles
+        /// </summary>
+        [JsonPropertyName("roles")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public List<UserRolesModelV1> Roles { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -271,6 +327,8 @@ namespace MangaUpdates.Model
             sb.Append("  Admin: ").Append(Admin).Append("\n");
             sb.Append("  UserGroup: ").Append(UserGroup).Append("\n");
             sb.Append("  UserGroupName: ").Append(UserGroupName).Append("\n");
+            sb.Append("  Flair: ").Append(Flair).Append("\n");
+            sb.Append("  Roles: ").Append(Roles).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -400,6 +458,16 @@ namespace MangaUpdates.Model
                     this.UserGroupName == input.UserGroupName ||
                     (this.UserGroupName != null &&
                     this.UserGroupName.Equals(input.UserGroupName))
+                ) &&
+                (
+                    this.Flair == input.Flair ||
+                    this.Flair.Equals(input.Flair)
+                ) &&
+                (
+                    this.Roles == input.Roles ||
+                    this.Roles != null &&
+                    input.Roles != null &&
+                    this.Roles.SequenceEqual(input.Roles)
                 );
         }
 
@@ -476,6 +544,11 @@ namespace MangaUpdates.Model
                 if (this.UserGroupName != null)
                 {
                     hashCode = (hashCode * 59) + this.UserGroupName.GetHashCode();
+                }
+                hashCode = (hashCode * 59) + this.Flair.GetHashCode();
+                if (this.Roles != null)
+                {
+                    hashCode = (hashCode * 59) + this.Roles.GetHashCode();
                 }
                 return hashCode;
             }

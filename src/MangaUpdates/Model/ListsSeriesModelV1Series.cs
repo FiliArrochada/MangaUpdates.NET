@@ -32,10 +32,12 @@ namespace MangaUpdates.Model
         /// </summary>
         /// <param name="id">id (required).</param>
         /// <param name="title">title.</param>
-        public ListsSeriesModelV1Series(long id = default(long), string title = default(string))
+        /// <param name="url">url.</param>
+        public ListsSeriesModelV1Series(long id = default(long), string title = default(string), string url = default(string))
         {
             this.Id = id;
             this.Title = title;
+            this.Url = url;
         }
 
         /// <summary>
@@ -52,6 +54,13 @@ namespace MangaUpdates.Model
         public string Title { get; set; }
 
         /// <summary>
+        /// Gets or Sets Url
+        /// </summary>
+        [JsonPropertyName("url")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string Url { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -61,6 +70,7 @@ namespace MangaUpdates.Model
             sb.Append("class ListsSeriesModelV1Series {\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Title: ").Append(Title).Append("\n");
+            sb.Append("  Url: ").Append(Url).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -104,6 +114,11 @@ namespace MangaUpdates.Model
                     this.Title == input.Title ||
                     (this.Title != null &&
                     this.Title.Equals(input.Title))
+                ) &&
+                (
+                    this.Url == input.Url ||
+                    (this.Url != null &&
+                    this.Url.Equals(input.Url))
                 );
         }
 
@@ -120,6 +135,10 @@ namespace MangaUpdates.Model
                 if (this.Title != null)
                 {
                     hashCode = (hashCode * 59) + this.Title.GetHashCode();
+                }
+                if (this.Url != null)
+                {
+                    hashCode = (hashCode * 59) + this.Url.GetHashCode();
                 }
                 return hashCode;
             }

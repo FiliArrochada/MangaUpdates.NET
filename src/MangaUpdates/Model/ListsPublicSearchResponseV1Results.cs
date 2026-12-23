@@ -28,13 +28,15 @@ namespace MangaUpdates.Model
         /// <param name="volume">volume.</param>
         /// <param name="chapter">chapter.</param>
         /// <param name="metadata">metadata.</param>
-        public ListsPublicSearchResponseV1Results(long seriesId = default(long), string seriesTitle = default(string), long volume = default(long), long chapter = default(long), ListsPublicSearchResponseV1ResultsMetadata metadata = default(ListsPublicSearchResponseV1ResultsMetadata))
+        /// <param name="seriesUrl">seriesUrl.</param>
+        public ListsPublicSearchResponseV1Results(long seriesId = default(long), string seriesTitle = default(string), long volume = default(long), long chapter = default(long), ListsPublicSearchResponseV1ResultsMetadata metadata = default(ListsPublicSearchResponseV1ResultsMetadata), string seriesUrl = default(string))
         {
             this.SeriesId = seriesId;
             this.SeriesTitle = seriesTitle;
             this.Volume = volume;
             this.Chapter = chapter;
             this.Metadata = metadata;
+            this.SeriesUrl = seriesUrl;
         }
 
         /// <summary>
@@ -73,6 +75,13 @@ namespace MangaUpdates.Model
         public ListsPublicSearchResponseV1ResultsMetadata Metadata { get; set; }
 
         /// <summary>
+        /// Gets or Sets SeriesUrl
+        /// </summary>
+        [JsonPropertyName("series_url")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string SeriesUrl { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -85,6 +94,7 @@ namespace MangaUpdates.Model
             sb.Append("  Volume: ").Append(Volume).Append("\n");
             sb.Append("  Chapter: ").Append(Chapter).Append("\n");
             sb.Append("  Metadata: ").Append(Metadata).Append("\n");
+            sb.Append("  SeriesUrl: ").Append(SeriesUrl).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -141,6 +151,11 @@ namespace MangaUpdates.Model
                     this.Metadata == input.Metadata ||
                     (this.Metadata != null &&
                     this.Metadata.Equals(input.Metadata))
+                ) &&
+                (
+                    this.SeriesUrl == input.SeriesUrl ||
+                    (this.SeriesUrl != null &&
+                    this.SeriesUrl.Equals(input.SeriesUrl))
                 );
         }
 
@@ -163,6 +178,10 @@ namespace MangaUpdates.Model
                 if (this.Metadata != null)
                 {
                     hashCode = (hashCode * 59) + this.Metadata.GetHashCode();
+                }
+                if (this.SeriesUrl != null)
+                {
+                    hashCode = (hashCode * 59) + this.SeriesUrl.GetHashCode();
                 }
                 return hashCode;
             }

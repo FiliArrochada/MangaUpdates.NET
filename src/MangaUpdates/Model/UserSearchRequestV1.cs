@@ -117,7 +117,8 @@ namespace MangaUpdates.Model
         /// <param name="letter">letter.</param>
         /// <param name="orderby">orderby.</param>
         /// <param name="asc">asc.</param>
-        public UserSearchRequestV1(string search = default(string), long page = default(long), long perpage = default(long), string letter = default(string), OrderbyEnum? orderby = default(OrderbyEnum?), AscEnum? asc = default(AscEnum?))
+        /// <param name="role">role.</param>
+        public UserSearchRequestV1(string search = default(string), long page = default(long), long perpage = default(long), string letter = default(string), OrderbyEnum? orderby = default(OrderbyEnum?), AscEnum? asc = default(AscEnum?), string role = default(string))
         {
             this.Search = search;
             this.Page = page;
@@ -125,6 +126,7 @@ namespace MangaUpdates.Model
             this.Letter = letter;
             this.Orderby = orderby;
             this.Asc = asc;
+            this.Role = role;
         }
 
         /// <summary>
@@ -156,6 +158,13 @@ namespace MangaUpdates.Model
         public string Letter { get; set; }
 
         /// <summary>
+        /// Gets or Sets Role
+        /// </summary>
+        [JsonPropertyName("role")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string Role { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -169,6 +178,7 @@ namespace MangaUpdates.Model
             sb.Append("  Letter: ").Append(Letter).Append("\n");
             sb.Append("  Orderby: ").Append(Orderby).Append("\n");
             sb.Append("  Asc: ").Append(Asc).Append("\n");
+            sb.Append("  Role: ").Append(Role).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -229,6 +239,11 @@ namespace MangaUpdates.Model
                 (
                     this.Asc == input.Asc ||
                     this.Asc.Equals(input.Asc)
+                ) &&
+                (
+                    this.Role == input.Role ||
+                    (this.Role != null &&
+                    this.Role.Equals(input.Role))
                 );
         }
 
@@ -253,6 +268,10 @@ namespace MangaUpdates.Model
                 }
                 hashCode = (hashCode * 59) + this.Orderby.GetHashCode();
                 hashCode = (hashCode * 59) + this.Asc.GetHashCode();
+                if (this.Role != null)
+                {
+                    hashCode = (hashCode * 59) + this.Role.GetHashCode();
+                }
                 return hashCode;
             }
         }

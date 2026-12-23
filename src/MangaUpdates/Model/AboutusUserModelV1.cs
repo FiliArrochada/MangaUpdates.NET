@@ -34,12 +34,14 @@ namespace MangaUpdates.Model
         /// <param name="position">position.</param>
         /// <param name="username">username.</param>
         /// <param name="userId">userId.</param>
-        public AboutusUserModelV1(long entryId = default(long), long position = default(long), string username = default(string), long userId = default(long))
+        /// <param name="url">url.</param>
+        public AboutusUserModelV1(long entryId = default(long), long position = default(long), string username = default(string), long userId = default(long), string url = default(string))
         {
             this.EntryId = entryId;
             this.Position = position;
             this.Username = username;
             this.UserId = userId;
+            this.Url = url;
         }
 
         /// <summary>
@@ -70,6 +72,13 @@ namespace MangaUpdates.Model
         public long UserId { get; set; }
 
         /// <summary>
+        /// Gets or Sets Url
+        /// </summary>
+        [JsonPropertyName("url")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string Url { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -81,6 +90,7 @@ namespace MangaUpdates.Model
             sb.Append("  Position: ").Append(Position).Append("\n");
             sb.Append("  Username: ").Append(Username).Append("\n");
             sb.Append("  UserId: ").Append(UserId).Append("\n");
+            sb.Append("  Url: ").Append(Url).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -132,6 +142,11 @@ namespace MangaUpdates.Model
                 (
                     this.UserId == input.UserId ||
                     this.UserId.Equals(input.UserId)
+                ) &&
+                (
+                    this.Url == input.Url ||
+                    (this.Url != null &&
+                    this.Url.Equals(input.Url))
                 );
         }
 
@@ -151,6 +166,10 @@ namespace MangaUpdates.Model
                     hashCode = (hashCode * 59) + this.Username.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.UserId.GetHashCode();
+                if (this.Url != null)
+                {
+                    hashCode = (hashCode * 59) + this.Url.GetHashCode();
+                }
                 return hashCode;
             }
         }

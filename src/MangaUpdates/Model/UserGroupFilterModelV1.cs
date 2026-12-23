@@ -25,10 +25,12 @@ namespace MangaUpdates.Model
         /// </summary>
         /// <param name="groupId">groupId.</param>
         /// <param name="groupName">groupName.</param>
-        public UserGroupFilterModelV1(long groupId = default(long), string groupName = default(string))
+        /// <param name="groupUrl">groupUrl.</param>
+        public UserGroupFilterModelV1(long groupId = default(long), string groupName = default(string), string groupUrl = default(string))
         {
             this.GroupId = groupId;
             this.GroupName = groupName;
+            this.GroupUrl = groupUrl;
         }
 
         /// <summary>
@@ -46,6 +48,13 @@ namespace MangaUpdates.Model
         public string GroupName { get; set; }
 
         /// <summary>
+        /// Gets or Sets GroupUrl
+        /// </summary>
+        [JsonPropertyName("group_url")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string GroupUrl { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -55,6 +64,7 @@ namespace MangaUpdates.Model
             sb.Append("class UserGroupFilterModelV1 {\n");
             sb.Append("  GroupId: ").Append(GroupId).Append("\n");
             sb.Append("  GroupName: ").Append(GroupName).Append("\n");
+            sb.Append("  GroupUrl: ").Append(GroupUrl).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -98,6 +108,11 @@ namespace MangaUpdates.Model
                     this.GroupName == input.GroupName ||
                     (this.GroupName != null &&
                     this.GroupName.Equals(input.GroupName))
+                ) &&
+                (
+                    this.GroupUrl == input.GroupUrl ||
+                    (this.GroupUrl != null &&
+                    this.GroupUrl.Equals(input.GroupUrl))
                 );
         }
 
@@ -114,6 +129,10 @@ namespace MangaUpdates.Model
                 if (this.GroupName != null)
                 {
                     hashCode = (hashCode * 59) + this.GroupName.GetHashCode();
+                }
+                if (this.GroupUrl != null)
+                {
+                    hashCode = (hashCode * 59) + this.GroupUrl.GetHashCode();
                 }
                 return hashCode;
             }

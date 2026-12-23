@@ -26,11 +26,13 @@ namespace MangaUpdates.Model
         /// <param name="lastActive">lastActive.</param>
         /// <param name="invisible">invisible.</param>
         /// <param name="superModerator">superModerator.</param>
-        public MiscOnlineUsersModelV1UsersMetadata(TimeV1 lastActive = default(TimeV1), bool invisible = default(bool), bool superModerator = default(bool))
+        /// <param name="source">source.</param>
+        public MiscOnlineUsersModelV1UsersMetadata(TimeV1 lastActive = default(TimeV1), bool invisible = default(bool), bool superModerator = default(bool), string source = default(string))
         {
             this.LastActive = lastActive;
             this.Invisible = invisible;
             this.SuperModerator = superModerator;
+            this.Source = source;
         }
 
         /// <summary>
@@ -53,6 +55,13 @@ namespace MangaUpdates.Model
         public bool SuperModerator { get; set; }
 
         /// <summary>
+        /// Gets or Sets Source
+        /// </summary>
+        [JsonPropertyName("source")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string Source { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -63,6 +72,7 @@ namespace MangaUpdates.Model
             sb.Append("  LastActive: ").Append(LastActive).Append("\n");
             sb.Append("  Invisible: ").Append(Invisible).Append("\n");
             sb.Append("  SuperModerator: ").Append(SuperModerator).Append("\n");
+            sb.Append("  Source: ").Append(Source).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -110,6 +120,11 @@ namespace MangaUpdates.Model
                 (
                     this.SuperModerator == input.SuperModerator ||
                     this.SuperModerator.Equals(input.SuperModerator)
+                ) &&
+                (
+                    this.Source == input.Source ||
+                    (this.Source != null &&
+                    this.Source.Equals(input.Source))
                 );
         }
 
@@ -128,6 +143,10 @@ namespace MangaUpdates.Model
                 }
                 hashCode = (hashCode * 59) + this.Invisible.GetHashCode();
                 hashCode = (hashCode * 59) + this.SuperModerator.GetHashCode();
+                if (this.Source != null)
+                {
+                    hashCode = (hashCode * 59) + this.Source.GetHashCode();
+                }
                 return hashCode;
             }
         }

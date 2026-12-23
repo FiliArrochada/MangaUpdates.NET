@@ -66,7 +66,31 @@ namespace MangaUpdates.Model
             /// Enum MainStory for value: Main Story
             /// </summary>
             [EnumMember(Value = "Main Story")]
-            MainStory = 7
+            MainStory = 7,
+
+            /// <summary>
+            /// Enum AlternateVersion for value: Alternate Version
+            /// </summary>
+            [EnumMember(Value = "Alternate Version")]
+            AlternateVersion = 8,
+
+            /// <summary>
+            /// Enum FullAnthology for value: Full Anthology
+            /// </summary>
+            [EnumMember(Value = "Full Anthology")]
+            FullAnthology = 9,
+
+            /// <summary>
+            /// Enum PartOfAnthology for value: Part of Anthology
+            /// </summary>
+            [EnumMember(Value = "Part of Anthology")]
+            PartOfAnthology = 10,
+
+            /// <summary>
+            /// Enum Other for value: Other
+            /// </summary>
+            [EnumMember(Value = "Other")]
+            Other = 11
         }
 
         /// <summary>

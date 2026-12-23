@@ -31,7 +31,8 @@ namespace MangaUpdates.Model
         /// <param name="content">content.</param>
         /// <param name="timeAdded">timeAdded.</param>
         /// <param name="lastEdit">lastEdit.</param>
-        public ConvoMessageModelV1(long messageId = default(long), long convoId = default(long), long authorId = default(long), string authorName = default(string), bool isAdmin = default(bool), string content = default(string), TimeV1 timeAdded = default(TimeV1), TimeV1 lastEdit = default(TimeV1))
+        /// <param name="authorUrl">authorUrl.</param>
+        public ConvoMessageModelV1(long messageId = default(long), long convoId = default(long), long authorId = default(long), string authorName = default(string), bool isAdmin = default(bool), string content = default(string), TimeV1 timeAdded = default(TimeV1), TimeV1 lastEdit = default(TimeV1), string authorUrl = default(string))
         {
             this.MessageId = messageId;
             this.ConvoId = convoId;
@@ -41,6 +42,7 @@ namespace MangaUpdates.Model
             this.Content = content;
             this.TimeAdded = timeAdded;
             this.LastEdit = lastEdit;
+            this.AuthorUrl = authorUrl;
         }
 
         /// <summary>
@@ -99,6 +101,13 @@ namespace MangaUpdates.Model
         public TimeV1 LastEdit { get; set; }
 
         /// <summary>
+        /// Gets or Sets AuthorUrl
+        /// </summary>
+        [JsonPropertyName("author_url")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string AuthorUrl { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -114,6 +123,7 @@ namespace MangaUpdates.Model
             sb.Append("  Content: ").Append(Content).Append("\n");
             sb.Append("  TimeAdded: ").Append(TimeAdded).Append("\n");
             sb.Append("  LastEdit: ").Append(LastEdit).Append("\n");
+            sb.Append("  AuthorUrl: ").Append(AuthorUrl).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -184,6 +194,11 @@ namespace MangaUpdates.Model
                     this.LastEdit == input.LastEdit ||
                     (this.LastEdit != null &&
                     this.LastEdit.Equals(input.LastEdit))
+                ) &&
+                (
+                    this.AuthorUrl == input.AuthorUrl ||
+                    (this.AuthorUrl != null &&
+                    this.AuthorUrl.Equals(input.AuthorUrl))
                 );
         }
 
@@ -215,6 +230,10 @@ namespace MangaUpdates.Model
                 if (this.LastEdit != null)
                 {
                     hashCode = (hashCode * 59) + this.LastEdit.GetHashCode();
+                }
+                if (this.AuthorUrl != null)
+                {
+                    hashCode = (hashCode * 59) + this.AuthorUrl.GetHashCode();
                 }
                 return hashCode;
             }

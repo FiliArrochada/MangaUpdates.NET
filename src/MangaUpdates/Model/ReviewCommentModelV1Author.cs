@@ -25,10 +25,12 @@ namespace MangaUpdates.Model
         /// </summary>
         /// <param name="userId">userId.</param>
         /// <param name="name">name.</param>
-        public ReviewCommentModelV1Author(long userId = default(long), string name = default(string))
+        /// <param name="userInfo">userInfo.</param>
+        public ReviewCommentModelV1Author(long userId = default(long), string name = default(string), UserModelSearchV1 userInfo = default(UserModelSearchV1))
         {
             this.UserId = userId;
             this.Name = name;
+            this.UserInfo = userInfo;
         }
 
         /// <summary>
@@ -46,6 +48,13 @@ namespace MangaUpdates.Model
         public string Name { get; set; }
 
         /// <summary>
+        /// Gets or Sets UserInfo
+        /// </summary>
+        [JsonPropertyName("user_info")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public UserModelSearchV1 UserInfo { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -55,6 +64,7 @@ namespace MangaUpdates.Model
             sb.Append("class ReviewCommentModelV1Author {\n");
             sb.Append("  UserId: ").Append(UserId).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  UserInfo: ").Append(UserInfo).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -98,6 +108,11 @@ namespace MangaUpdates.Model
                     this.Name == input.Name ||
                     (this.Name != null &&
                     this.Name.Equals(input.Name))
+                ) &&
+                (
+                    this.UserInfo == input.UserInfo ||
+                    (this.UserInfo != null &&
+                    this.UserInfo.Equals(input.UserInfo))
                 );
         }
 
@@ -114,6 +129,10 @@ namespace MangaUpdates.Model
                 if (this.Name != null)
                 {
                     hashCode = (hashCode * 59) + this.Name.GetHashCode();
+                }
+                if (this.UserInfo != null)
+                {
+                    hashCode = (hashCode * 59) + this.UserInfo.GetHashCode();
                 }
                 return hashCode;
             }

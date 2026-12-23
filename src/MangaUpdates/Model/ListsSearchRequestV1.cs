@@ -25,10 +25,12 @@ namespace MangaUpdates.Model
         /// </summary>
         /// <param name="page">page.</param>
         /// <param name="perpage">perpage.</param>
-        public ListsSearchRequestV1(long page = default(long), long perpage = default(long))
+        /// <param name="search">search.</param>
+        public ListsSearchRequestV1(long page = default(long), long perpage = default(long), string search = default(string))
         {
             this.Page = page;
             this.Perpage = perpage;
+            this.Search = search;
         }
 
         /// <summary>
@@ -46,6 +48,13 @@ namespace MangaUpdates.Model
         public long Perpage { get; set; }
 
         /// <summary>
+        /// Gets or Sets Search
+        /// </summary>
+        [JsonPropertyName("search")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string Search { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -55,6 +64,7 @@ namespace MangaUpdates.Model
             sb.Append("class ListsSearchRequestV1 {\n");
             sb.Append("  Page: ").Append(Page).Append("\n");
             sb.Append("  Perpage: ").Append(Perpage).Append("\n");
+            sb.Append("  Search: ").Append(Search).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -97,6 +107,11 @@ namespace MangaUpdates.Model
                 (
                     this.Perpage == input.Perpage ||
                     this.Perpage.Equals(input.Perpage)
+                ) &&
+                (
+                    this.Search == input.Search ||
+                    (this.Search != null &&
+                    this.Search.Equals(input.Search))
                 );
         }
 
@@ -111,6 +126,10 @@ namespace MangaUpdates.Model
                 int hashCode = 41;
                 hashCode = (hashCode * 59) + this.Page.GetHashCode();
                 hashCode = (hashCode * 59) + this.Perpage.GetHashCode();
+                if (this.Search != null)
+                {
+                    hashCode = (hashCode * 59) + this.Search.GetHashCode();
+                }
                 return hashCode;
             }
         }

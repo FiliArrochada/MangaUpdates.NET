@@ -29,7 +29,8 @@ namespace MangaUpdates.Model
         /// <param name="emailApproved">emailApproved.</param>
         /// <param name="forumAdmin">forumAdmin.</param>
         /// <param name="banned">banned.</param>
-        public UserModelUpdateV1Admin(bool isAdmin = default(bool), UserModelUpdateV1AdminPermissions permissions = default(UserModelUpdateV1AdminPermissions), bool approved = default(bool), bool emailApproved = default(bool), bool forumAdmin = default(bool), bool banned = default(bool))
+        /// <param name="upgrade">upgrade.</param>
+        public UserModelUpdateV1Admin(bool isAdmin = default(bool), UserModelUpdateV1AdminPermissions permissions = default(UserModelUpdateV1AdminPermissions), bool approved = default(bool), bool emailApproved = default(bool), bool forumAdmin = default(bool), bool banned = default(bool), UserModelUpdateV1AdminUpgrade upgrade = default(UserModelUpdateV1AdminUpgrade))
         {
             this.IsAdmin = isAdmin;
             this.Permissions = permissions;
@@ -37,6 +38,7 @@ namespace MangaUpdates.Model
             this.EmailApproved = emailApproved;
             this.ForumAdmin = forumAdmin;
             this.Banned = banned;
+            this.Upgrade = upgrade;
         }
 
         /// <summary>
@@ -77,6 +79,13 @@ namespace MangaUpdates.Model
         public bool Banned { get; set; }
 
         /// <summary>
+        /// Gets or Sets Upgrade
+        /// </summary>
+        [JsonPropertyName("upgrade")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public UserModelUpdateV1AdminUpgrade Upgrade { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -90,6 +99,7 @@ namespace MangaUpdates.Model
             sb.Append("  EmailApproved: ").Append(EmailApproved).Append("\n");
             sb.Append("  ForumAdmin: ").Append(ForumAdmin).Append("\n");
             sb.Append("  Banned: ").Append(Banned).Append("\n");
+            sb.Append("  Upgrade: ").Append(Upgrade).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -149,6 +159,11 @@ namespace MangaUpdates.Model
                 (
                     this.Banned == input.Banned ||
                     this.Banned.Equals(input.Banned)
+                ) &&
+                (
+                    this.Upgrade == input.Upgrade ||
+                    (this.Upgrade != null &&
+                    this.Upgrade.Equals(input.Upgrade))
                 );
         }
 
@@ -170,6 +185,10 @@ namespace MangaUpdates.Model
                 hashCode = (hashCode * 59) + this.EmailApproved.GetHashCode();
                 hashCode = (hashCode * 59) + this.ForumAdmin.GetHashCode();
                 hashCode = (hashCode * 59) + this.Banned.GetHashCode();
+                if (this.Upgrade != null)
+                {
+                    hashCode = (hashCode * 59) + this.Upgrade.GetHashCode();
+                }
                 return hashCode;
             }
         }

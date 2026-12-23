@@ -25,10 +25,12 @@ namespace MangaUpdates.Model
         /// </summary>
         /// <param name="forumId">forumId.</param>
         /// <param name="forumName">forumName.</param>
-        public ForumSearchResponseV1PostResultsMetadataForumInfo(long forumId = default(long), string forumName = default(string))
+        /// <param name="url">url.</param>
+        public ForumSearchResponseV1PostResultsMetadataForumInfo(long forumId = default(long), string forumName = default(string), string url = default(string))
         {
             this.ForumId = forumId;
             this.ForumName = forumName;
+            this.Url = url;
         }
 
         /// <summary>
@@ -46,6 +48,13 @@ namespace MangaUpdates.Model
         public string ForumName { get; set; }
 
         /// <summary>
+        /// Gets or Sets Url
+        /// </summary>
+        [JsonPropertyName("url")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string Url { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -55,6 +64,7 @@ namespace MangaUpdates.Model
             sb.Append("class ForumSearchResponseV1PostResultsMetadataForumInfo {\n");
             sb.Append("  ForumId: ").Append(ForumId).Append("\n");
             sb.Append("  ForumName: ").Append(ForumName).Append("\n");
+            sb.Append("  Url: ").Append(Url).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -98,6 +108,11 @@ namespace MangaUpdates.Model
                     this.ForumName == input.ForumName ||
                     (this.ForumName != null &&
                     this.ForumName.Equals(input.ForumName))
+                ) &&
+                (
+                    this.Url == input.Url ||
+                    (this.Url != null &&
+                    this.Url.Equals(input.Url))
                 );
         }
 
@@ -114,6 +129,10 @@ namespace MangaUpdates.Model
                 if (this.ForumName != null)
                 {
                     hashCode = (hashCode * 59) + this.ForumName.GetHashCode();
+                }
+                if (this.Url != null)
+                {
+                    hashCode = (hashCode * 59) + this.Url.GetHashCode();
                 }
                 return hashCode;
             }

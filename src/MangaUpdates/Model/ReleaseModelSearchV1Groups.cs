@@ -25,10 +25,12 @@ namespace MangaUpdates.Model
         /// </summary>
         /// <param name="name">name.</param>
         /// <param name="groupId">groupId.</param>
-        public ReleaseModelSearchV1Groups(string name = default(string), long groupId = default(long))
+        /// <param name="url">url.</param>
+        public ReleaseModelSearchV1Groups(string name = default(string), long groupId = default(long), string url = default(string))
         {
             this.Name = name;
             this.GroupId = groupId;
+            this.Url = url;
         }
 
         /// <summary>
@@ -46,6 +48,13 @@ namespace MangaUpdates.Model
         public long GroupId { get; set; }
 
         /// <summary>
+        /// Gets or Sets Url
+        /// </summary>
+        [JsonPropertyName("url")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string Url { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -55,6 +64,7 @@ namespace MangaUpdates.Model
             sb.Append("class ReleaseModelSearchV1Groups {\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  GroupId: ").Append(GroupId).Append("\n");
+            sb.Append("  Url: ").Append(Url).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -98,6 +108,11 @@ namespace MangaUpdates.Model
                 (
                     this.GroupId == input.GroupId ||
                     this.GroupId.Equals(input.GroupId)
+                ) &&
+                (
+                    this.Url == input.Url ||
+                    (this.Url != null &&
+                    this.Url.Equals(input.Url))
                 );
         }
 
@@ -115,6 +130,10 @@ namespace MangaUpdates.Model
                     hashCode = (hashCode * 59) + this.Name.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.GroupId.GetHashCode();
+                if (this.Url != null)
+                {
+                    hashCode = (hashCode * 59) + this.Url.GetHashCode();
+                }
                 return hashCode;
             }
         }

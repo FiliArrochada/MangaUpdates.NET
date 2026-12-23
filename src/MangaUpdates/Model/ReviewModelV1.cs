@@ -30,7 +30,8 @@ namespace MangaUpdates.Model
         /// <param name="series">series.</param>
         /// <param name="review">review.</param>
         /// <param name="timeAdded">timeAdded.</param>
-        public ReviewModelV1(long id = default(long), string title = default(string), string body = default(string), ReviewModelV1Author author = default(ReviewModelV1Author), SeriesModelSearchV1 series = default(SeriesModelSearchV1), ReviewModelV1Review review = default(ReviewModelV1Review), TimeV1 timeAdded = default(TimeV1))
+        /// <param name="admin">admin.</param>
+        public ReviewModelV1(long id = default(long), string title = default(string), string body = default(string), ReviewModelV1Author author = default(ReviewModelV1Author), SeriesModelSearchV1 series = default(SeriesModelSearchV1), ReviewModelV1Review review = default(ReviewModelV1Review), TimeV1 timeAdded = default(TimeV1), ReviewModelV1Admin admin = default(ReviewModelV1Admin))
         {
             this.Id = id;
             this.Title = title;
@@ -39,6 +40,7 @@ namespace MangaUpdates.Model
             this.Series = series;
             this.Review = review;
             this.TimeAdded = timeAdded;
+            this.Admin = admin;
         }
 
         /// <summary>
@@ -91,6 +93,13 @@ namespace MangaUpdates.Model
         public TimeV1 TimeAdded { get; set; }
 
         /// <summary>
+        /// Gets or Sets Admin
+        /// </summary>
+        [JsonPropertyName("admin")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public ReviewModelV1Admin Admin { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -105,6 +114,7 @@ namespace MangaUpdates.Model
             sb.Append("  Series: ").Append(Series).Append("\n");
             sb.Append("  Review: ").Append(Review).Append("\n");
             sb.Append("  TimeAdded: ").Append(TimeAdded).Append("\n");
+            sb.Append("  Admin: ").Append(Admin).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -173,6 +183,11 @@ namespace MangaUpdates.Model
                     this.TimeAdded == input.TimeAdded ||
                     (this.TimeAdded != null &&
                     this.TimeAdded.Equals(input.TimeAdded))
+                ) &&
+                (
+                    this.Admin == input.Admin ||
+                    (this.Admin != null &&
+                    this.Admin.Equals(input.Admin))
                 );
         }
 
@@ -209,6 +224,10 @@ namespace MangaUpdates.Model
                 if (this.TimeAdded != null)
                 {
                     hashCode = (hashCode * 59) + this.TimeAdded.GetHashCode();
+                }
+                if (this.Admin != null)
+                {
+                    hashCode = (hashCode * 59) + this.Admin.GetHashCode();
                 }
                 return hashCode;
             }

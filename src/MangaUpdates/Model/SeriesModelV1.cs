@@ -121,7 +121,13 @@ namespace MangaUpdates.Model
             /// Enum Spanish for value: Spanish
             /// </summary>
             [EnumMember(Value = "Spanish")]
-            Spanish = 16
+            Spanish = 16,
+
+            /// <summary>
+            /// Enum German for value: German
+            /// </summary>
+            [EnumMember(Value = "German")]
+            German = 17
         }
 
         /// <summary>

@@ -25,10 +25,12 @@ namespace MangaUpdates.Model
         /// </summary>
         /// <param name="authorId">authorId.</param>
         /// <param name="authorName">authorName.</param>
-        public ForumPostModelV1ReplyToPostAuthor(long authorId = default(long), string authorName = default(string))
+        /// <param name="url">url.</param>
+        public ForumPostModelV1ReplyToPostAuthor(long authorId = default(long), string authorName = default(string), string url = default(string))
         {
             this.AuthorId = authorId;
             this.AuthorName = authorName;
+            this.Url = url;
         }
 
         /// <summary>
@@ -46,6 +48,13 @@ namespace MangaUpdates.Model
         public string AuthorName { get; set; }
 
         /// <summary>
+        /// Gets or Sets Url
+        /// </summary>
+        [JsonPropertyName("url")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string Url { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -55,6 +64,7 @@ namespace MangaUpdates.Model
             sb.Append("class ForumPostModelV1ReplyToPostAuthor {\n");
             sb.Append("  AuthorId: ").Append(AuthorId).Append("\n");
             sb.Append("  AuthorName: ").Append(AuthorName).Append("\n");
+            sb.Append("  Url: ").Append(Url).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -98,6 +108,11 @@ namespace MangaUpdates.Model
                     this.AuthorName == input.AuthorName ||
                     (this.AuthorName != null &&
                     this.AuthorName.Equals(input.AuthorName))
+                ) &&
+                (
+                    this.Url == input.Url ||
+                    (this.Url != null &&
+                    this.Url.Equals(input.Url))
                 );
         }
 
@@ -114,6 +129,10 @@ namespace MangaUpdates.Model
                 if (this.AuthorName != null)
                 {
                     hashCode = (hashCode * 59) + this.AuthorName.GetHashCode();
+                }
+                if (this.Url != null)
+                {
+                    hashCode = (hashCode * 59) + this.Url.GetHashCode();
                 }
                 return hashCode;
             }

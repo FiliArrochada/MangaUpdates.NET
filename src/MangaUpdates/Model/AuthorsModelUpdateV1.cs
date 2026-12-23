@@ -104,6 +104,50 @@ namespace MangaUpdates.Model
         public GenderEnum? Gender { get; set; }
 
         /// <summary>
+        /// Defines Status
+        /// </summary>
+        [JsonConverter(typeof(MangaUpdates.Client.JsonStringEnumMemberConverter))]
+        public enum StatusEnum
+        {
+            /// <summary>
+            /// Enum NA for value: N/A
+            /// </summary>
+            [EnumMember(Value = "N/A")]
+            NA = 1,
+
+            /// <summary>
+            /// Enum Active for value: Active
+            /// </summary>
+            [EnumMember(Value = "Active")]
+            Active = 2,
+
+            /// <summary>
+            /// Enum TemporarilyInactive for value: Temporarily Inactive
+            /// </summary>
+            [EnumMember(Value = "Temporarily Inactive")]
+            TemporarilyInactive = 3,
+
+            /// <summary>
+            /// Enum Retired for value: Retired
+            /// </summary>
+            [EnumMember(Value = "Retired")]
+            Retired = 4,
+
+            /// <summary>
+            /// Enum Deceased for value: Deceased
+            /// </summary>
+            [EnumMember(Value = "Deceased")]
+            Deceased = 5
+        }
+
+        /// <summary>
+        /// Gets or Sets Status
+        /// </summary>
+        [JsonPropertyName("status")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public StatusEnum? Status { get; set; }
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="AuthorsModelUpdateV1" /> class.
         /// </summary>
         /// <param name="name">name.</param>
@@ -116,7 +160,9 @@ namespace MangaUpdates.Model
         /// <param name="social">social.</param>
         /// <param name="comments">comments.</param>
         /// <param name="admin">admin.</param>
-        public AuthorsModelUpdateV1(string name = default(string), List<AuthorsModelUpdateV1Associated> associated = default(List<AuthorsModelUpdateV1Associated>), string actualname = default(string), BirthdayModelV1 birthday = default(BirthdayModelV1), string birthplace = default(string), BloodtypeEnum? bloodtype = default(BloodtypeEnum?), GenderEnum? gender = default(GenderEnum?), AuthorsModelUpdateV1Social social = default(AuthorsModelUpdateV1Social), string comments = default(string), AuthorsModelUpdateV1Admin admin = default(AuthorsModelUpdateV1Admin))
+        /// <param name="status">status.</param>
+        /// <param name="statusDate">statusDate.</param>
+        public AuthorsModelUpdateV1(string name = default(string), List<AuthorsModelUpdateV1Associated> associated = default(List<AuthorsModelUpdateV1Associated>), string actualname = default(string), BirthdayModelV1 birthday = default(BirthdayModelV1), string birthplace = default(string), BloodtypeEnum? bloodtype = default(BloodtypeEnum?), GenderEnum? gender = default(GenderEnum?), AuthorsModelUpdateV1Social social = default(AuthorsModelUpdateV1Social), string comments = default(string), AuthorsModelUpdateV1Admin admin = default(AuthorsModelUpdateV1Admin), StatusEnum? status = default(StatusEnum?), StatusDateModelV1 statusDate = default(StatusDateModelV1))
         {
             this.Name = name;
             this.Associated = associated;
@@ -128,6 +174,8 @@ namespace MangaUpdates.Model
             this.Social = social;
             this.Comments = comments;
             this.Admin = admin;
+            this.Status = status;
+            this.StatusDate = statusDate;
         }
 
         /// <summary>
@@ -187,6 +235,13 @@ namespace MangaUpdates.Model
         public AuthorsModelUpdateV1Admin Admin { get; set; }
 
         /// <summary>
+        /// Gets or Sets StatusDate
+        /// </summary>
+        [JsonPropertyName("status_date")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public StatusDateModelV1 StatusDate { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -204,6 +259,8 @@ namespace MangaUpdates.Model
             sb.Append("  Social: ").Append(Social).Append("\n");
             sb.Append("  Comments: ").Append(Comments).Append("\n");
             sb.Append("  Admin: ").Append(Admin).Append("\n");
+            sb.Append("  Status: ").Append(Status).Append("\n");
+            sb.Append("  StatusDate: ").Append(StatusDate).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -287,6 +344,15 @@ namespace MangaUpdates.Model
                     this.Admin == input.Admin ||
                     (this.Admin != null &&
                     this.Admin.Equals(input.Admin))
+                ) &&
+                (
+                    this.Status == input.Status ||
+                    this.Status.Equals(input.Status)
+                ) &&
+                (
+                    this.StatusDate == input.StatusDate ||
+                    (this.StatusDate != null &&
+                    this.StatusDate.Equals(input.StatusDate))
                 );
         }
 
@@ -332,6 +398,11 @@ namespace MangaUpdates.Model
                 if (this.Admin != null)
                 {
                     hashCode = (hashCode * 59) + this.Admin.GetHashCode();
+                }
+                hashCode = (hashCode * 59) + this.Status.GetHashCode();
+                if (this.StatusDate != null)
+                {
+                    hashCode = (hashCode * 59) + this.StatusDate.GetHashCode();
                 }
                 return hashCode;
             }

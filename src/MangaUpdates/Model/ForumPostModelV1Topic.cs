@@ -26,11 +26,13 @@ namespace MangaUpdates.Model
         /// <param name="forumId">forumId.</param>
         /// <param name="topicId">topicId.</param>
         /// <param name="topic">topic.</param>
-        public ForumPostModelV1Topic(long forumId = default(long), long topicId = default(long), string topic = default(string))
+        /// <param name="topicUrl">topicUrl.</param>
+        public ForumPostModelV1Topic(long forumId = default(long), long topicId = default(long), string topic = default(string), string topicUrl = default(string))
         {
             this.ForumId = forumId;
             this.TopicId = topicId;
             this.Topic = topic;
+            this.TopicUrl = topicUrl;
         }
 
         /// <summary>
@@ -55,6 +57,13 @@ namespace MangaUpdates.Model
         public string Topic { get; set; }
 
         /// <summary>
+        /// Gets or Sets TopicUrl
+        /// </summary>
+        [JsonPropertyName("topic_url")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string TopicUrl { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -65,6 +74,7 @@ namespace MangaUpdates.Model
             sb.Append("  ForumId: ").Append(ForumId).Append("\n");
             sb.Append("  TopicId: ").Append(TopicId).Append("\n");
             sb.Append("  Topic: ").Append(Topic).Append("\n");
+            sb.Append("  TopicUrl: ").Append(TopicUrl).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -112,6 +122,11 @@ namespace MangaUpdates.Model
                     this.Topic == input.Topic ||
                     (this.Topic != null &&
                     this.Topic.Equals(input.Topic))
+                ) &&
+                (
+                    this.TopicUrl == input.TopicUrl ||
+                    (this.TopicUrl != null &&
+                    this.TopicUrl.Equals(input.TopicUrl))
                 );
         }
 
@@ -129,6 +144,10 @@ namespace MangaUpdates.Model
                 if (this.Topic != null)
                 {
                     hashCode = (hashCode * 59) + this.Topic.GetHashCode();
+                }
+                if (this.TopicUrl != null)
+                {
+                    hashCode = (hashCode * 59) + this.TopicUrl.GetHashCode();
                 }
                 return hashCode;
             }

@@ -109,7 +109,43 @@ namespace MangaUpdates.Model
             /// Enum Spanish for value: Spanish
             /// </summary>
             [EnumMember(Value = "Spanish")]
-            Spanish = 14
+            Spanish = 14,
+
+            /// <summary>
+            /// Enum Arabic for value: Arabic
+            /// </summary>
+            [EnumMember(Value = "Arabic")]
+            Arabic = 15,
+
+            /// <summary>
+            /// Enum German for value: German
+            /// </summary>
+            [EnumMember(Value = "German")]
+            German = 16,
+
+            /// <summary>
+            /// Enum Hindi for value: Hindi
+            /// </summary>
+            [EnumMember(Value = "Hindi")]
+            Hindi = 17,
+
+            /// <summary>
+            /// Enum Polish for value: Polish
+            /// </summary>
+            [EnumMember(Value = "Polish")]
+            Polish = 18,
+
+            /// <summary>
+            /// Enum Portuguese for value: Portuguese
+            /// </summary>
+            [EnumMember(Value = "Portuguese")]
+            Portuguese = 19,
+
+            /// <summary>
+            /// Enum Russian for value: Russian
+            /// </summary>
+            [EnumMember(Value = "Russian")]
+            Russian = 20
         }
 
         /// <summary>

@@ -21,6 +21,38 @@ namespace MangaUpdates.Model
     public partial class UserModelSearchV1 : IEquatable<UserModelSearchV1>, IValidatableObject
     {
         /// <summary>
+        /// Defines Flair
+        /// </summary>
+        [JsonConverter(typeof(MangaUpdates.Client.JsonStringEnumMemberConverter))]
+        public enum FlairEnum
+        {
+            /// <summary>
+            /// Enum Staff for value: staff
+            /// </summary>
+            [EnumMember(Value = "staff")]
+            Staff = 1,
+
+            /// <summary>
+            /// Enum Moderator for value: moderator
+            /// </summary>
+            [EnumMember(Value = "moderator")]
+            Moderator = 2,
+
+            /// <summary>
+            /// Enum Contributor for value: contributor
+            /// </summary>
+            [EnumMember(Value = "contributor")]
+            Contributor = 3
+        }
+
+        /// <summary>
+        /// Gets or Sets Flair
+        /// </summary>
+        [JsonPropertyName("flair")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public FlairEnum? Flair { get; set; }
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="UserModelSearchV1" /> class.
         /// </summary>
         /// <param name="userId">userId.</param>
@@ -35,7 +67,8 @@ namespace MangaUpdates.Model
         /// <param name="stats">stats.</param>
         /// <param name="userGroup">userGroup.</param>
         /// <param name="userGroupName">userGroupName.</param>
-        public UserModelSearchV1(long userId = default(long), string username = default(string), string url = default(string), AvatarModelSearchV1 avatar = default(AvatarModelSearchV1), TimeV1 timeJoined = default(TimeV1), string signature = default(string), string forumTitle = default(string), bool foldingAtHome = default(bool), UserModelSearchV1Profile profile = default(UserModelSearchV1Profile), UserModelSearchV1Stats stats = default(UserModelSearchV1Stats), string userGroup = default(string), string userGroupName = default(string))
+        /// <param name="flair">flair.</param>
+        public UserModelSearchV1(long userId = default(long), string username = default(string), string url = default(string), AvatarModelSearchV1 avatar = default(AvatarModelSearchV1), TimeV1 timeJoined = default(TimeV1), string signature = default(string), string forumTitle = default(string), bool foldingAtHome = default(bool), UserModelSearchV1Profile profile = default(UserModelSearchV1Profile), UserModelSearchV1Stats stats = default(UserModelSearchV1Stats), string userGroup = default(string), string userGroupName = default(string), FlairEnum? flair = default(FlairEnum?))
         {
             this.UserId = userId;
             this.Username = username;
@@ -49,6 +82,7 @@ namespace MangaUpdates.Model
             this.Stats = stats;
             this.UserGroup = userGroup;
             this.UserGroupName = userGroupName;
+            this.Flair = flair;
         }
 
         /// <summary>
@@ -154,6 +188,7 @@ namespace MangaUpdates.Model
             sb.Append("  Stats: ").Append(Stats).Append("\n");
             sb.Append("  UserGroup: ").Append(UserGroup).Append("\n");
             sb.Append("  UserGroupName: ").Append(UserGroupName).Append("\n");
+            sb.Append("  Flair: ").Append(Flair).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -246,6 +281,10 @@ namespace MangaUpdates.Model
                     this.UserGroupName == input.UserGroupName ||
                     (this.UserGroupName != null &&
                     this.UserGroupName.Equals(input.UserGroupName))
+                ) &&
+                (
+                    this.Flair == input.Flair ||
+                    this.Flair.Equals(input.Flair)
                 );
         }
 
@@ -300,6 +339,7 @@ namespace MangaUpdates.Model
                 {
                     hashCode = (hashCode * 59) + this.UserGroupName.GetHashCode();
                 }
+                hashCode = (hashCode * 59) + this.Flair.GetHashCode();
                 return hashCode;
             }
         }

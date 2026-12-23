@@ -66,7 +66,31 @@ namespace MangaUpdates.Model
             /// Enum MainStory for value: Main Story
             /// </summary>
             [EnumMember(Value = "Main Story")]
-            MainStory = 7
+            MainStory = 7,
+
+            /// <summary>
+            /// Enum AlternateVersion for value: Alternate Version
+            /// </summary>
+            [EnumMember(Value = "Alternate Version")]
+            AlternateVersion = 8,
+
+            /// <summary>
+            /// Enum FullAnthology for value: Full Anthology
+            /// </summary>
+            [EnumMember(Value = "Full Anthology")]
+            FullAnthology = 9,
+
+            /// <summary>
+            /// Enum PartOfAnthology for value: Part of Anthology
+            /// </summary>
+            [EnumMember(Value = "Part of Anthology")]
+            PartOfAnthology = 10,
+
+            /// <summary>
+            /// Enum Other for value: Other
+            /// </summary>
+            [EnumMember(Value = "Other")]
+            Other = 11
         }
 
         /// <summary>
@@ -90,13 +114,15 @@ namespace MangaUpdates.Model
         /// <param name="relatedSeriesId">relatedSeriesId (required).</param>
         /// <param name="relatedSeriesName">relatedSeriesName.</param>
         /// <param name="triggeredByRelationId">triggeredByRelationId.</param>
-        public SeriesModelV1RelatedSeries(long relationId = default(long), RelationTypeEnum relationType = default(RelationTypeEnum), long relatedSeriesId = default(long), string relatedSeriesName = default(string), long triggeredByRelationId = default(long))
+        /// <param name="relatedSeriesUrl">relatedSeriesUrl.</param>
+        public SeriesModelV1RelatedSeries(long relationId = default(long), RelationTypeEnum relationType = default(RelationTypeEnum), long relatedSeriesId = default(long), string relatedSeriesName = default(string), long triggeredByRelationId = default(long), string relatedSeriesUrl = default(string))
         {
             this.RelationType = relationType;
             this.RelatedSeriesId = relatedSeriesId;
             this.RelationId = relationId;
             this.RelatedSeriesName = relatedSeriesName;
             this.TriggeredByRelationId = triggeredByRelationId;
+            this.RelatedSeriesUrl = relatedSeriesUrl;
         }
 
         /// <summary>
@@ -127,6 +153,13 @@ namespace MangaUpdates.Model
         public long TriggeredByRelationId { get; set; }
 
         /// <summary>
+        /// Gets or Sets RelatedSeriesUrl
+        /// </summary>
+        [JsonPropertyName("related_series_url")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string RelatedSeriesUrl { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -139,6 +172,7 @@ namespace MangaUpdates.Model
             sb.Append("  RelatedSeriesId: ").Append(RelatedSeriesId).Append("\n");
             sb.Append("  RelatedSeriesName: ").Append(RelatedSeriesName).Append("\n");
             sb.Append("  TriggeredByRelationId: ").Append(TriggeredByRelationId).Append("\n");
+            sb.Append("  RelatedSeriesUrl: ").Append(RelatedSeriesUrl).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -194,6 +228,11 @@ namespace MangaUpdates.Model
                 (
                     this.TriggeredByRelationId == input.TriggeredByRelationId ||
                     this.TriggeredByRelationId.Equals(input.TriggeredByRelationId)
+                ) &&
+                (
+                    this.RelatedSeriesUrl == input.RelatedSeriesUrl ||
+                    (this.RelatedSeriesUrl != null &&
+                    this.RelatedSeriesUrl.Equals(input.RelatedSeriesUrl))
                 );
         }
 
@@ -214,6 +253,10 @@ namespace MangaUpdates.Model
                     hashCode = (hashCode * 59) + this.RelatedSeriesName.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.TriggeredByRelationId.GetHashCode();
+                if (this.RelatedSeriesUrl != null)
+                {
+                    hashCode = (hashCode * 59) + this.RelatedSeriesUrl.GetHashCode();
+                }
                 return hashCode;
             }
         }

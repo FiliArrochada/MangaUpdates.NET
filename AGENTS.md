@@ -92,5 +92,5 @@ Three namespaces under `src/MangaUpdates/`:
 
 ## Where the rest lives
 
-- `.claude/rules/tests.md` — the test suites (Refit slices, DI pipeline, conformance sweep,
-  fixtures, round-trip theory) and the ctor-binding model gotcha.
+- `.claude/rules/tests.md` — the test suites (Refit slices, DI pipeline, conformance sweep, spec
+  contract tests, fixtures, round-trip theory) and the ctor-binding model gotcha.

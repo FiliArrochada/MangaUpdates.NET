@@ -124,6 +124,49 @@ namespace MangaUpdates.Model
         public FilterEnum? Filter { get; set; }
 
         /// <summary>
+        /// Defines Filters
+        /// </summary>
+        [JsonConverter(typeof(MangaUpdates.Client.JsonStringEnumMemberConverter))]
+        public enum FiltersEnum
+        {
+            /// <summary>
+            /// Enum Scanlated for value: scanlated
+            /// </summary>
+            [EnumMember(Value = "scanlated")]
+            Scanlated = 1,
+
+            /// <summary>
+            /// Enum Completed for value: completed
+            /// </summary>
+            [EnumMember(Value = "completed")]
+            Completed = 2,
+
+            /// <summary>
+            /// Enum Oneshots for value: oneshots
+            /// </summary>
+            [EnumMember(Value = "oneshots")]
+            Oneshots = 3,
+
+            /// <summary>
+            /// Enum NoOneshots for value: no_oneshots
+            /// </summary>
+            [EnumMember(Value = "no_oneshots")]
+            NoOneshots = 4,
+
+            /// <summary>
+            /// Enum SomeReleases for value: some_releases
+            /// </summary>
+            [EnumMember(Value = "some_releases")]
+            SomeReleases = 5,
+
+            /// <summary>
+            /// Enum NoReleases for value: no_releases
+            /// </summary>
+            [EnumMember(Value = "no_releases")]
+            NoReleases = 6
+        }
+
+        /// <summary>
         /// Defines Orderby
         /// </summary>
         [JsonConverter(typeof(MangaUpdates.Client.JsonStringEnumMemberConverter))]
@@ -249,7 +292,9 @@ namespace MangaUpdates.Model
         /// <param name="pending">pending.</param>
         /// <param name="includeRankMetadata">includeRankMetadata.</param>
         /// <param name="excludeFilteredGenres">excludeFilteredGenres.</param>
-        public SeriesSearchRequestV1(string search = default(string), long addedBy = default(long), StypeEnum? stype = default(StypeEnum?), LicensedEnum? licensed = default(LicensedEnum?), List<string> type = default(List<string>), string year = default(string), List<string> filterTypes = default(List<string>), List<string> category = default(List<string>), FilterEnum? filter = default(FilterEnum?), string list = default(string), long page = default(long), long perpage = default(long), string letter = default(string), List<string> genre = default(List<string>), List<string> excludeGenre = default(List<string>), OrderbyEnum? orderby = default(OrderbyEnum?), bool pending = default(bool), bool includeRankMetadata = default(bool), bool excludeFilteredGenres = default(bool))
+        /// <param name="pubname">pubname.</param>
+        /// <param name="filters">filters.</param>
+        public SeriesSearchRequestV1(string search = default(string), long addedBy = default(long), StypeEnum? stype = default(StypeEnum?), LicensedEnum? licensed = default(LicensedEnum?), List<string> type = default(List<string>), string year = default(string), List<string> filterTypes = default(List<string>), List<string> category = default(List<string>), FilterEnum? filter = default(FilterEnum?), string list = default(string), long page = default(long), long perpage = default(long), string letter = default(string), List<string> genre = default(List<string>), List<string> excludeGenre = default(List<string>), OrderbyEnum? orderby = default(OrderbyEnum?), bool pending = default(bool), bool includeRankMetadata = default(bool), bool excludeFilteredGenres = default(bool), string pubname = default(string), List<FiltersEnum> filters = default(List<FiltersEnum>))
         {
             this.Search = search;
             this.AddedBy = addedBy;
@@ -270,6 +315,8 @@ namespace MangaUpdates.Model
             this.Pending = pending;
             this.IncludeRankMetadata = includeRankMetadata;
             this.ExcludeFilteredGenres = excludeFilteredGenres;
+            this.Pubname = pubname;
+            this.Filters = filters;
         }
 
         /// <summary>
@@ -375,6 +422,20 @@ namespace MangaUpdates.Model
         public bool ExcludeFilteredGenres { get; set; }
 
         /// <summary>
+        /// Gets or Sets Pubname
+        /// </summary>
+        [JsonPropertyName("pubname")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string Pubname { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Filters
+        /// </summary>
+        [JsonPropertyName("filters")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public List<SeriesSearchRequestV1.FiltersEnum> Filters { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -401,6 +462,8 @@ namespace MangaUpdates.Model
             sb.Append("  Pending: ").Append(Pending).Append("\n");
             sb.Append("  IncludeRankMetadata: ").Append(IncludeRankMetadata).Append("\n");
             sb.Append("  ExcludeFilteredGenres: ").Append(ExcludeFilteredGenres).Append("\n");
+            sb.Append("  Pubname: ").Append(Pubname).Append("\n");
+            sb.Append("  Filters: ").Append(Filters).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -525,6 +588,17 @@ namespace MangaUpdates.Model
                 (
                     this.ExcludeFilteredGenres == input.ExcludeFilteredGenres ||
                     this.ExcludeFilteredGenres.Equals(input.ExcludeFilteredGenres)
+                ) &&
+                (
+                    this.Pubname == input.Pubname ||
+                    (this.Pubname != null &&
+                    this.Pubname.Equals(input.Pubname))
+                ) &&
+                (
+                    this.Filters == input.Filters ||
+                    this.Filters != null &&
+                    input.Filters != null &&
+                    this.Filters.SequenceEqual(input.Filters)
                 );
         }
 
@@ -583,6 +657,14 @@ namespace MangaUpdates.Model
                 hashCode = (hashCode * 59) + this.Pending.GetHashCode();
                 hashCode = (hashCode * 59) + this.IncludeRankMetadata.GetHashCode();
                 hashCode = (hashCode * 59) + this.ExcludeFilteredGenres.GetHashCode();
+                if (this.Pubname != null)
+                {
+                    hashCode = (hashCode * 59) + this.Pubname.GetHashCode();
+                }
+                if (this.Filters != null)
+                {
+                    hashCode = (hashCode * 59) + this.Filters.GetHashCode();
+                }
                 return hashCode;
             }
         }
