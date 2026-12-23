@@ -46,6 +46,42 @@ namespace MangaUpdates.Test.Model
             Assert.Equal(json, json2);
         }
 
+        /// <summary>
+        /// The API can leave any field out, so a model with every nullable property null must still
+        /// hash, compare and print without throwing.
+        /// </summary>
+        [Theory]
+        [MemberData(nameof(ModelTypes))]
+        public void Instance_With_Every_Nullable_Property_Null_Hashes_And_Compares(Type modelType)
+        {
+            object Nulled()
+            {
+                var instance = Activator.CreateInstance(modelType, nonPublic: true);
+                foreach (var property in modelType.GetProperties(BindingFlags.Instance | BindingFlags.Public))
+                {
+                    var type = property.PropertyType;
+                    bool nullable = !type.IsValueType || Nullable.GetUnderlyingType(type) != null;
+                    if (nullable && property.CanWrite && property.GetIndexParameters().Length == 0)
+                        property.SetValue(instance, null);
+                }
+                return instance;
+            }
+
+            var a = Nulled();
+            var b = Nulled();
+            var failures = new List<string>();
+            void Check(string what, Action action)
+            {
+                try { action(); }
+                catch (Exception e) { failures.Add($"{what} threw {e.GetType().Name}: {e.Message}"); }
+            }
+
+            Check("GetHashCode", () => Assert.Equal(a.GetHashCode(), b.GetHashCode()));
+            Check("Equals", () => Assert.True(a.Equals(b), "two all-null copies are not equal"));
+            Check("ToString", () => a.ToString());
+            Assert.True(failures.Count == 0, modelType.Name + ": " + string.Join("; ", failures));
+        }
+
         [Theory]
         [MemberData(nameof(EnumTypes))]
         public void Enum_Members_RoundTrip_Through_EnumMember_Values(Type enumType)
